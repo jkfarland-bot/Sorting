@@ -2,3 +2,4 @@ import CoveringSort.Basic
 import CoveringSort.Sorting
 import CoveringSort.Corollaries
 import CoveringSort.Powers
+import CoveringSort.SierpinskiRiesel

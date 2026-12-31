@@ -14,6 +14,10 @@ Files
 - CoveringSort/Powers.lean: covering certificate `free_of_cert`; Chen's classes
   (`chen_blocks`); `pow2_not_locallyIndependent`; `blocks_pow2_covering`; the class
   233331351899 mod 259606912110 (`cdl_example_blocks`) and `no_cdl`.
+- CoveringSort/SierpinskiRiesel.lean: certificate checkers `sierpinski_of_cert`,
+  `riesel_of_cert` and `not_prime_add_pow2_of_cert` (never p − 2^k), the dualities
+  `riesel_cover_of_pow2_cover` and `add_pow2_cover_of_sierpinski_cover`, and the instances
+  `sierpinski_78557`, `not_prime_78557_add_pow2`, `riesel_509203`, `not_rep_509203`.
 
 Mathlib's prebuilt cache was not reachable from the machine that built this, so the needed
 Mathlib modules were compiled from source; on a normal machine `lake exe cache get` then
