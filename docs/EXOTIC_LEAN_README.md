@@ -15,6 +15,7 @@ No `sorry`; every theorem uses only the standard axioms propext, Classical.choic
 | Exotic/Ray.lean | `split_ray` (scaled identity), `ray_template` | Thm 30 |
 | Exotic/Rays.lean | `ray_core`, `seed_identity`, `seed_ray` (generic ray), `ray_2_15`, `fib_ray_2925` | Thms 29, 31 |
 | Exotic/Counter.lean | `counter_factor`, `counter_unit`, `counter_rep` (Nat.Prime 780707), `counter_disc`, `unit_square`, `unit_reduced` | Thm 32 (Conjecture 24.1 is false; unit reduction) |
+| Exotic/GoldbachSorting.lean | `good_residue`, `Certificate`, `even_no_certificate`, `odd_certificate`, `certificate_iff_odd`, `linear_irreducible` | Thm 34 (binary Goldbach: only the parity obstruction; uses Mathlib Dirichlet) |
 
 ## Hypotheses that are NOT proved in Lean
 The Thue theorems take the complete solution list of one Thue equation as an explicit hypothesis `hthue`.
