@@ -802,3 +802,33 @@ exception lies between 1.05e16 (the largest found) and a few times 1e16. Beyond 
 Fibonacci family of Theorem 1: n_A(17) = 10387817359190901 (which lies just BELOW the largest chance exception),
 n_B(19) = 1277617503656951325, n_A(23), ....
 Status: heuristic plus exact finds; the "list from 1e17 on = Fibonacci family" statement remains conjectural (Conjecture 8).
+
+## Theorem 34 (sorting theorem for prime + g(prime); binary Goldbach has only the parity obstruction; 1 Jan 2027)
+Setting. g in Z[X], n an integer, and the problem n = p + g(q) with p, q both prime. A STRUCTURAL CERTIFICATE is a modulus M >= 1
+and, for every residue r coprime to M, either (C) a prime l_r with l_r | n - g(q) for every prime q = r (mod M), or (R) a
+factorization n - g(MX + r) = A(X)B(X) in Z[X] with both factors nonconstant. (Residues sharing a factor with M hold at most one prime q.)
+Claim. If n has a structural certificate, then either (i) n - g(X) is reducible over Q, or (ii) some prime l satisfies
+l | n - g(x) for EVERY x not divisible by l (a "Fermat block": every q except q = l is blocked).
+Proof. If some class is of type (R), substitute as in Theorem 17: (i). Otherwise let L be the finite set of the primes l_r and
+the primes dividing M. If (ii) fails, pick for each l in L a residue x_l, not 0 mod l, with l not dividing n - g(x_l). By CRT there is
+a residue s modulo M * prod_{l in L, l not dividing M} l with s = x_l mod every l in L. s is coprime to that modulus, so
+Dirichlet's theorem gives a prime q = s, as large as we like. Let r = q mod M (coprime to M). Its certificate prime l_r is in L
+and divides n - g(q) = n - g(x_{l_r}) (mod l_r), a contradiction. []
+Compare Theorem 17, where the argument k ranges over all integers, so the local condition is "l | n - g(x) for every x". For a
+prime argument the residue 0 drops out, which gives the new Fermat blocks: for g = X^m, a prime l blocks exactly when (l - 1) | m
+and n = 1 (mod l). Examples: p + q^2 is blocked for n even and for n = 1 (mod 3), apart from representations using p or q in {2, 3}
+(this is classical for p + q^2).
+COROLLARY (binary Goldbach, g = X). n - X has degree one, so it is irreducible and (i) never happens. (ii) asks for
+l | n - x for all x not 0 mod l; with x = 1 and x = l - 1 (or x = 1 alone for l = 2) this forces l = 2 and n odd. So:
+     the only structural obstruction to n = p + q is parity.
+Lean (lean/GoldbachSorting.lean, namespace GoldbachSorting; standard axioms only):
+  `certificate_iff_odd`: n has a congruence certificate iff n is odd (uses Mathlib's Dirichlet theorem
+  `Nat.forall_exists_prime_gt_and_zmodEq` and a CRT lemma `good_residue`: for even n and P != 0 some a has a and n - a both
+  coprime to P); `linear_irreducible`: C n - X is irreducible in Z[X].
+What this explains. For prime + polynomial (Theorem 17) there are three structural obstruction types: one prime, value-type and
+exotic. Exotic ones need deg f >= 4 (with deg <= 3, any factorization of n - f has a linear factor, so n is a value). Binary
+Goldbach is the degree-one case, with both variables prime: no algebraic type exists, and the only congruence type is parity.
+So any even counterexample to Goldbach would have to be a CHANCE exception. No hidden algebraic family of the kind found for
+k(k^2+1)^2 (Theorem 1) or split quintics (Theorems 27 and 32) can exist.
+Novelty: the Goldbach statement is folklore; it is the statement that Goldbach's singular series vanishes only for odd n.
+What is new here is its place in the sorting hierarchy, the Fermat-block version for prime arguments, and the Lean proof.

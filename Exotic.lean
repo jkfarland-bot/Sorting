@@ -9,3 +9,4 @@ import Exotic.Thue
 import Exotic.Ray
 import Exotic.Rays
 import Exotic.Counter
+import Exotic.GoldbachSorting
