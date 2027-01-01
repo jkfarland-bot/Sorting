@@ -8,3 +8,4 @@ import Exotic.Converse
 import Exotic.Thue
 import Exotic.Ray
 import Exotic.Rays
+import Exotic.Counter

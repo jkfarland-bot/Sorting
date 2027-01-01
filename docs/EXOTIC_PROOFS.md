@@ -23,7 +23,9 @@
 11. Theorem 22 (Lean-proved): an a != 0 family, p + k(k+3)^2(k+7)^2 (26411, 195075, 1036800, ...), with the golden offset explicit.
 12. Theorem 24 + Conjecture 24.1 (computer-assisted): split quintics k(k+c)^2(k+d)^2 have essentially NO represented exotic fibres:
    all 3320 with c <= d <= 80 (415,353 fibres, |u| <= 10^20), all 527 with d <= 31 to |u| <= 10^30, and 2.27 million fibres from
-   the Theorem 27 parameters up to 45 (d up to 5985): only n = 2 represented. BUT near-misses exist (C(k) = -1 with a composite
+   the Theorem 27 parameters up to 45 (d up to 5985): only n = 2 represented.
+   ** 1 Jan 2027: Conjecture 24.1 is FALSE (Theorem 32): n = 72569776718241 = 780707 + f(46) for f = k(k+915)^2(k+1261)^2,
+   with 780707 prime and f - n = quadratic x cubic. Found by a new reduction of C(k) = -1 to V W^2 = (W+2L)t^2 + 4LWt + 8 plus one square test. ** BUT near-misses exist (C(k) = -1 with a composite
    cofactor, Remark 24.2), so the conjecture is not structural; Theorem 30 reduces it to one Thue equation per ray.
 13. Lemmas 25-26: a represented exotic fibre needs a unit value of a cofactor; 4w - u^2 = (s - A)(s + 2t + A), so the quadratic
    factor has unit values only at the first orbit members.
@@ -742,3 +744,61 @@ n = 363 for (2,-21)), as "all but finitely many" allows. No odd a gives an odd e
 | (2, 29) | 25, 1807117, 76070293, 1440491657137 |
 (Further rows: (2,-29), (2,-25), (2,-21), (2,-5), (2,15), (2,19), (2,25): see the run log.) OEIS (31 Dec): 2925,372645,5582918825 / 45,2025,23275,2428447 / 63,17787,228505587 / 26411,195075,6658843191 /
 8555625,138864296025: no match.
+
+## Theorem 32 (Conjecture 24.1 is FALSE; unit reduction; 1 Jan 2027)
+COUNTEREXAMPLE. Let f(X) = X(X+915)^2(X+1261)^2 and n = 72569776718241. Then
+     f(X) - n = (X^2 + 1477X + 843^2)(X^3 + 2875X^2 + 2085582X - 102117609),
+a quadratic times a cubic with no linear factor over Q (so n is an exotic fibre and not a value of f), the cubic is -1 at X = 46,
+and n - f(46) = Q(46) = 780707 is PRIME. So n = 780707 + 46(46+915)^2(46+1261)^2 is a represented exotic fibre of a split quintic
+with 0 <= c <= d, contradicting Conjecture 24.1. It is the only representation of n (all k with f(k) < n checked).
+Lean: lean/Counter.lean (`counter_factor` by ring, `counter_unit`, `counter_rep` incl. Nat.Prime 780707 by norm_num); the
+absence of a linear factor (n not a value) was checked by exact factorization over Q in sympy, not in Lean.
+
+REDUCTION (how it was found; all identities sympy-verified). Put a = k, b = k + c, e = k + d and write Q(k+Y) = Y^2 + alpha Y + q,
+C(k+Y) = Y^3 + beta Y^2 + gamma Y - 1 (the unit condition C(k) = -1). Matching coefficients of f(k+Y) - f(k) - q = Q(k+Y)C(k+Y)
+in Y^4, Y^3, Y^2 is linear in (beta, gamma, q) once alpha is fixed, and the Y^1 coefficient leaves ONE equation G(a, b, e, alpha) = 0
+(degree 6, G = G6 + G3 - 1 with G6, G3 homogeneous of degrees 6, 3). Key identity:
+     4G = (L1 L2)^2 K - (G3 - 2)^2,   L1 = b + e - alpha,  L2 = a - 2alpha + 2b + 2e,
+     K = (2a + b + e - 2alpha)^2 + (alpha - b - e)^2 - (b - e)^2.
+So a unit value forces K = j^2 to be a perfect square and G3 + j L1 L2 = 2. In the coordinates
+     P = b + e, D = b - e, L = alpha - P, W = 2a - 2L, V = W - 2P, A1 = (W + V)/2, t = j - L
+the unit condition becomes the pair
+     V W^2 = (W + 2L) t^2 + 4 L W t + 8,        D^2 = A1^2 - t (t + 2L),
+with k = W/2 + L >= 0 and admissibility (c, d >= 0) equivalent to -(V + W + 4L) >= 2|D|. For fixed (t, W) the first equation is a
+LINEAR congruence for L modulo W^2, so the search over (t, W, L) costs about one step per pair (t, W) (conj24/usearch.c, C, 128-bit).
+SEARCH (|t|, |W| <= 30000, |L| <= 20000; 5 min): 17 nontrivial admissible unit points (table conj24/unit_solutions.csv, every one
+verified by exact factorization of f - n). They include the four near-misses of Remark 24.2 and 13 new ones, with d up to 13131.
+The cofactor q = Q(k) is prime exactly once, at (k, c, d) = (46, 915, 1261). The other 16 have q composite (even in 9 cases).
+The box of side 6000 gave 10 nontrivial points and the box of side 30000 gave 17: the growth is slow, consistent with the log-type
+heuristic of Remark 24.2.
+Why earlier checks missed it: Theorem 24's exhaustive range was c <= d <= 80, and the Theorem 27 sweeps used parameters <= 75;
+this fibre has c, d near 1000 (w = 843^2, so vz = 843 = 3 * 281).
+Status after Theorem 32. Theorems 24, 28, 29, 30, 31 stand (they are finite or per-ray statements). Conjecture 24.1 is false. What
+remains true is a counting statement: represented exotic fibres of split quintics are extremely sparse (one among 17 unit points in
+the searched box, against about 2.27 million fibres in the Theorem 27 sweep). A corrected conjecture would be quantitative
+(e.g. "the number of represented exotic fibres with n <= X is O((log log X)^C)"), which we have not tried to prove.
+
+## Computation 33 (where the chance exceptions of p + k(k^2+1)^2 stop; 1 Jan 2027)
+What cannot be settled. An exhaustive list of the odd n that are not p + k(k^2+1)^2 would need a proof that every large odd n
+is so represented, a Goldbach-strength statement. What we can do is test the calibrated model of Conjecture 8 where it matters.
+Method (k5_tail/hunt.c, C, deterministic 12-base Miller-Rabin, valid below 3.3e24). Chance exceptions concentrate where the
+singular series S(n) = prod_q (1 - nu_q(n)/q)/(1 - 1/q) is small. The worst local factors are n = 0 mod 5 (0.5), +-1 mod 7 (5/6),
+3 or 8 mod 11 (0.9), 0 mod 13 (5/6), 0 mod 17 (7/8), +-1 mod 19 (8/9) and 3 or 20 mod 23 (10/11). Together with n odd they give
+16 classes mod M = 74364290 with fixed factor 0.4419. For each n in a class the hunter adds log S over the other primes q < 3000
+(a strided sum), predicts P0 = exp(-S T) with T = sum_k 1/log(n - f(k)), and tests R(n) = 0 exactly when P0 exceeds a threshold.
+Results (found / model expectation):
+  near 10^10, all odd n = 0 mod 5, 2e6 numbers: 20677 / 34124;  all odd n, 2e6 numbers: 4350 / 7458   (model high by 1.7x)
+  worst class, 2e6 consecutive members from 10^12: 583 / 3053;  from 10^14: 54 / 227;  from 10^15: 5 / 8.3
+     (largest of these: 1128690377304295);  from 10^16: 0 / 0.037;  from 10^17: 0 / 0.0002
+  8 of the 16 worst classes, 10^8 members each in [1e16, 1.74e16] (threshold 1e-9, covering 98% of the expected mass):
+     ONE exception, n = 10539438667449315 (= 3*5*13*17*31*1069*1171*81929), against a model expectation of 7.0.
+  (The other 8 classes were not finished: the run hit its 1.5-hour limit.)
+Check of the find (sympy, independent): no k in 0..1601 gives a prime n - f(k), and X^5 + 2X^3 + X - n is irreducible over Q,
+so this is a CHANCE exception, not an exotic or value fibre. It is the largest chance exception known for this polynomial.
+Reading. The model over-predicts, and by more as n grows (1.7x at 1e10, 5x at 1e12 to 1e14, about 7x at 1.0e16, small counts).
+Corrected by that trend, the expected number of chance exceptions in [1e16, 1e17) drops from 290 to a few dozen, all near the
+bottom of the decade, and the expected number beyond 1e17 is well below 0.01. So the revised prediction is that the last chance
+exception lies between 1.05e16 (the largest found) and a few times 1e16. Beyond that, the odd exceptions should be exactly the
+Fibonacci family of Theorem 1: n_A(17) = 10387817359190901 (which lies just BELOW the largest chance exception),
+n_B(19) = 1277617503656951325, n_A(23), ....
+Status: heuristic plus exact finds; the "list from 1e17 on = Fibonacci family" statement remains conjectural (Conjecture 8).

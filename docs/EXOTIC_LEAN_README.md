@@ -14,6 +14,7 @@ No `sorry`; every theorem uses only the standard axioms propext, Classical.choic
 | Exotic/Thue.lean | `two_d5`: 2d^5 is never p + k^3(k+d)^2, d >= 2 | Thm 28 |
 | Exotic/Ray.lean | `split_ray` (scaled identity), `ray_template` | Thm 30 |
 | Exotic/Rays.lean | `ray_core`, `seed_identity`, `seed_ray` (generic ray), `ray_2_15`, `fib_ray_2925` | Thms 29, 31 |
+| Exotic/Counter.lean | `counter_factor`, `counter_unit`, `counter_rep` (Nat.Prime 780707), `counter_disc`, `unit_square`, `unit_reduced` | Thm 32 (Conjecture 24.1 is false; unit reduction) |
 
 ## Hypotheses that are NOT proved in Lean
 The Thue theorems take the complete solution list of one Thue equation as an explicit hypothesis `hthue`.
@@ -24,3 +25,8 @@ method and lattice reduction; Mathlib has no Thue solver.
 - `fib_ray_2925`: k^3 + 3gk^2 - 14g^2 k - 117g^3 = -1 has no solution with k >= 0, g >= 1.
 `seed_ray` is the generic statement for any ray r : s; its hypothesis is that each Thue solution has composite Q.
 Everything else (factorizations, the four-number lemma, the certificates) is fully proved.
+
+Theorem 32 (1 Jan 2027). `counter_rep` and `counter_factor` give a represented exotic fibre, n = 72569776718241 = 780707 + f(46)
+for f = X(X+915)^2(X+1261)^2, so Conjecture 24.1 is false. Not proved in Lean: that f - n has no linear factor (exact
+factorization over Q in sympy). `unit_square` and `unit_reduced` are the reduction that `scripts/unit_search.c` scans.
+`scripts/k5_tail_hunt.c` is the Computation 33 hunter (chance exceptions of p + k(k^2+1)^2); it has no Lean part.
