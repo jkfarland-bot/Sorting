@@ -1,0 +1,10 @@
+import Exotic.Common
+import Exotic.Quintic
+import Exotic.NoMixing
+import Exotic.Pell
+import Exotic.A2
+import Exotic.Split
+import Exotic.Converse
+import Exotic.Thue
+import Exotic.Ray
+import Exotic.Rays
