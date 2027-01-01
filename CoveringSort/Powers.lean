@@ -82,6 +82,22 @@ theorem blocks_pow2_covering {d a : ℕ} (hd : 0 < d) (h : Blocks Pow2 d a) :
     ∀ k, ∃ q, q.Prime ∧ q ∣ d ∧ 2 ^ k ≡ a [MOD q] := fun k =>
   h.obstructed hd _ ⟨k, rfl⟩
 
+/-- **Odd classes.** For a class of odd numbers blocking `p + 2^k`, every exponent `k ≥ 1` is
+caught by an *odd* prime of the modulus (the prime 2 catches nothing there), so each catching
+prime contributes one class of `k` modulo its order of 2.  For even classes this fails: with
+exponents `k ≥ 1` the class `0 mod 4` is blocked by the prime 2 alone. -/
+theorem blocks_pow2_covering_odd {d a : ℕ} (hd : 0 < d) (h : Blocks Pow2 d a) (ha : a % 2 = 1) :
+    ∀ k, 1 ≤ k → ∃ q, q.Prime ∧ q ∣ d ∧ q ≠ 2 ∧ 2 ^ k ≡ a [MOD q] := by
+  intro k hk
+  obtain ⟨q, hq, hqd, hqk⟩ := blocks_pow2_covering hd h k
+  refine ⟨q, hq, hqd, ?_, hqk⟩
+  rintro rfl
+  have h2 : 2 ^ k % 2 = 0 := by
+    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+    simp [pow_succ]
+  have : 2 ^ k % 2 = a % 2 := hqk
+  omega
+
 /-- A prime dividing a product of primes is one of them. -/
 theorem mem_of_dvd_prod {l : List ℕ} (hl : ∀ x ∈ l, x.Prime) {q : ℕ} (hq : q.Prime)
     (h : q ∣ l.prod) : q ∈ l := by

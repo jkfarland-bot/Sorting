@@ -12,7 +12,8 @@ Files
 - CoveringSort/Corollaries.lean: primes are locally independent; `goldbach_blocks_iff`,
   `goldbach_not_blocks`, `lemoine_blocks`, `twiceSquares_blocks`, `powers_sort`.
 - CoveringSort/Powers.lean: covering certificate `free_of_cert`; Chen's classes
-  (`chen_blocks`); `pow2_not_locallyIndependent`; `blocks_pow2_covering`; the class
+  (`chen_blocks`); `pow2_not_locallyIndependent`; `blocks_pow2_covering` and its odd-class form
+  `blocks_pow2_covering_odd`; the class
   233331351899 mod 259606912110 (`cdl_example_blocks`) and `no_cdl`.
 - CoveringSort/SierpinskiRiesel.lean: certificate checkers `sierpinski_of_cert`,
   `riesel_of_cert` and `not_prime_add_pow2_of_cert` (never p − 2^k), the dualities
